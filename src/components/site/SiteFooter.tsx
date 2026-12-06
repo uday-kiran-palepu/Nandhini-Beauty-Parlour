@@ -8,7 +8,11 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-6 md:px-8 grid gap-10 md:grid-cols-4">
         {/* Brand Column */}
         <div className="space-y-4">
-          <Link to="/" className="inline-block" aria-label="Nandhini Beauty Parlour & Makeovers Home">
+          <Link
+            to="/home"
+            className="inline-block"
+            aria-label="Nandhini Beauty Parlour & Makeovers Home"
+          >
             <img
               src={logo}
               alt="Nandhini Beauty Parlour & Makeovers"
@@ -17,7 +21,8 @@ export function SiteFooter() {
             />
           </Link>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Enhancing your natural beauty with elegance. Over 10 years of trusted bridal makeup, hairstyling, mehndi and skincare artistry in Kakinada.
+            Enhancing your natural beauty with elegance. Over 10 years of trusted bridal makeup,
+            hairstyling, mehndi and skincare artistry in Kakinada.
           </p>
         </div>
 
@@ -27,11 +32,35 @@ export function SiteFooter() {
             Explore
           </h4>
           <ul className="space-y-2.5 text-sm text-muted-foreground">
-            <li><Link to="/" className="hover:text-[color:var(--burgundy)] transition-colors">Home</Link></li>
-            <li><Link to="/about" className="hover:text-[color:var(--burgundy)] transition-colors">About Story</Link></li>
-            <li><Link to="/services" className="hover:text-[color:var(--burgundy)] transition-colors">Services & Pricing</Link></li>
-            <li><a href="/#gallery" className="hover:text-[color:var(--burgundy)] transition-colors">Gallery</a></li>
-            <li><Link to="/contact" className="hover:text-[color:var(--burgundy)] transition-colors">Contact & Location</Link></li>
+            <li>
+              <Link to="/home" className="hover:text-[color:var(--burgundy)] transition-colors">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="hover:text-[color:var(--burgundy)] transition-colors">
+                About Story
+              </Link>
+            </li>
+            <li>
+              <Link to="/services" className="hover:text-[color:var(--burgundy)] transition-colors">
+                Services & Pricing
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/home"
+                hash="gallery"
+                className="hover:text-[color:var(--burgundy)] transition-colors"
+              >
+                Gallery
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="hover:text-[color:var(--burgundy)] transition-colors">
+                Contact & Location
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -48,9 +77,13 @@ export function SiteFooter() {
             <li className="flex gap-2.5 items-center">
               <Phone className="h-4 w-4 text-[color:var(--burgundy)] shrink-0" />
               <div className="space-x-1">
-                <a href="tel:8688768911" className="hover:underline">86887 68911</a>
+                <a href="tel:8688768911" className="hover:underline">
+                  86887 68911
+                </a>
                 <span>·</span>
-                <a href="tel:9390059551" className="hover:underline">93900 59551</a>
+                <a href="tel:9390059551" className="hover:underline">
+                  93900 59551
+                </a>
               </div>
             </li>
             <li className="flex gap-2.5 items-center">
@@ -100,7 +133,8 @@ export function SiteFooter() {
 
       <div className="mt-12 border-t border-[color:var(--border)] pt-6 text-center text-xs text-muted-foreground space-y-1.5">
         <div>
-          © {new Date().getFullYear()} Nandhini Beauty Parlour & Makeovers. All Rights Reserved. Wharf Road, Prasar Pet, Kakinada.
+          © {new Date().getFullYear()} Nandhini Beauty Parlour & Makeovers. All Rights Reserved.
+          Wharf Road, Prasar Pet, Kakinada.
         </div>
         <div>
           Designed and Developed by{" "}

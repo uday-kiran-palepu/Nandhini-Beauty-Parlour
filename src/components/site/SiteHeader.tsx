@@ -6,13 +6,14 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 type NavRouteItem = {
-  to: "/" | "/about" | "/services" | "/contact";
+  to: "/home" | "/about" | "/services" | "/contact";
   label: string;
   isHash?: false;
 };
 
 type NavHashItem = {
-  to: string;
+  to: "/home";
+  hash: string;
   label: string;
   isHash: true;
 };
@@ -20,10 +21,10 @@ type NavHashItem = {
 type NavItem = NavRouteItem | NavHashItem;
 
 const NAV: NavItem[] = [
-  { to: "/", label: "Home" },
+  { to: "/home", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/#gallery", label: "Gallery", isHash: true },
+  { to: "/home", hash: "gallery", label: "Gallery", isHash: true },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -34,7 +35,11 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 w-full border-b border-[color:var(--border)] bg-[color:var(--background)]/95 backdrop-blur-md transition-shadow">
       {/* Main Navbar */}
       <div className="mx-auto max-w-7xl flex items-center justify-between px-4 sm:px-6 md:px-8 py-3">
-        <Link to="/" className="flex items-center" aria-label="Nandhini Beauty Parlour & Makeovers Home">
+        <Link
+          to="/home"
+          className="flex items-center"
+          aria-label="Nandhini Beauty Parlour & Makeovers Home"
+        >
           <img
             src={logo}
             alt="Nandhini Beauty Parlour & Makeovers"
@@ -47,13 +52,14 @@ export function SiteHeader() {
           {NAV.map((n) => {
             if (n.isHash) {
               return (
-                <a
-                  key={n.to}
-                  href={n.to}
+                <Link
+                  key={`${n.to}#${n.hash}`}
+                  to={n.to}
+                  hash={n.hash}
                   className="text-xs uppercase tracking-widest text-foreground/80 hover:text-[color:var(--burgundy)] transition-colors font-medium py-1"
                 >
                   {n.label}
-                </a>
+                </Link>
               );
             }
             return (
@@ -61,8 +67,11 @@ export function SiteHeader() {
                 key={n.to}
                 to={n.to}
                 className="text-xs uppercase tracking-widest text-foreground/80 hover:text-[color:var(--burgundy)] transition-colors font-medium py-1 border-b-2 border-transparent"
-                activeProps={{ className: "text-[color:var(--burgundy)] border-[color:var(--burgundy)] font-semibold" }}
-                activeOptions={{ exact: n.to === "/" }}
+                activeProps={{
+                  className:
+                    "text-[color:var(--burgundy)] border-[color:var(--burgundy)] font-semibold",
+                }}
+                activeOptions={{ exact: n.to === "/home" }}
               >
                 {n.label}
               </Link>
@@ -99,14 +108,15 @@ export function SiteHeader() {
             {NAV.map((n) => {
               if (n.isHash) {
                 return (
-                  <a
-                    key={n.to}
-                    href={n.to}
+                  <Link
+                    key={`${n.to}#${n.hash}`}
+                    to={n.to}
+                    hash={n.hash}
                     onClick={() => setOpen(false)}
                     className="py-1 text-sm font-medium uppercase tracking-wider text-foreground hover:text-[color:var(--burgundy)]"
                   >
                     {n.label}
-                  </a>
+                  </Link>
                 );
               }
               return (
@@ -116,7 +126,7 @@ export function SiteHeader() {
                   onClick={() => setOpen(false)}
                   className="py-1 text-sm font-medium uppercase tracking-wider text-foreground hover:text-[color:var(--burgundy)]"
                   activeProps={{ className: "text-[color:var(--burgundy)] font-semibold" }}
-                  activeOptions={{ exact: n.to === "/" }}
+                  activeOptions={{ exact: n.to === "/home" }}
                 >
                   {n.label}
                 </Link>

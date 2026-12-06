@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BridalShowcase } from "@/components/site/BridalShowcase";
 
 export const Route = createFileRoute("/")({
+  ssr: false,
   head: () => ({
     meta: [
       {
@@ -14,5 +15,6 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
+  pendingComponent: () => <div className="fixed inset-0 bg-[#181014]" />,
   component: BridalShowcase,
 });

@@ -38,8 +38,15 @@ export type BookingPayload = {
 };
 
 export const submitBooking = createServerFn({ method: "POST" })
-  .inputValidator((data: BookingPayload) => {
-    if (!data?.name?.trim() || !data?.phone?.trim() || !data?.service?.trim() || !data?.date || !data?.time || !data?.location) {
+  .validator((data: BookingPayload) => {
+    if (
+      !data?.name?.trim() ||
+      !data?.phone?.trim() ||
+      !data?.service?.trim() ||
+      !data?.date ||
+      !data?.time ||
+      !data?.location
+    ) {
       throw new Error("Missing required booking fields");
     }
     return data;
@@ -69,7 +76,7 @@ export type ContactPayload = {
 };
 
 export const submitContact = createServerFn({ method: "POST" })
-  .inputValidator((data: ContactPayload) => {
+  .validator((data: ContactPayload) => {
     if (!data?.name?.trim() || !data?.phone?.trim() || !data?.message?.trim()) {
       throw new Error("Please fill in name, phone and message");
     }
